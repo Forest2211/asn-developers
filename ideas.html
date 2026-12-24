@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Предложить идею | A/S/N Developers</title>
+<meta name="description" content="Придумали игру или приложение? Расскажите A/S/N Developers.">
+<meta name="theme-color" content="#0b1022">
+<meta property="og:title" content="Предложить идею | A/S/N Developers">
+<meta property="og:description" content="Придумали игру или приложение? Расскажите A/S/N Developers.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://forest2211.github.io/asn-developers/img/og.jpg">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top wrap">
+<a href="index.html"><img src="img/mark.svg" width="990" height="416" alt="A/S/N Developers, на главную"></a>
+<nav aria-label="Основное меню"><a href="index.html#projects">Проекты</a><a href="ideas.html" aria-current="page">Идеи</a><a href="index.html#order">Заказать</a></nav>
+</header>
+<main id="main">
+<div class="wrap" style="padding-block:2.5rem 5rem">
+<h1 style="font-size:clamp(1.25rem,4vw,2.1rem)">Какую игру или приложение сделать?</h1>
+<p style="margin-top:1.25rem;max-width:40rem;color:var(--soft)">Опишите идею в паре предложений. Интересные разберём в роликах. Личные данные писать не нужно.</p>
+<form id="idea">
+<label>Что это?<select name="type"><option>Игра</option><option>Приложение</option><option>Сайт</option><option>Программа</option></select></label>
+<label>Название <small>Можно рабочее</small><input name="name" maxlength="60" required autocomplete="off"></label>
+<label>Идея <small>Что делает и кому пригодится</small><textarea name="text" maxlength="600" required></textarea></label>
+<label>Ваш ник <small>Необязательно, чтобы назвать вас в ролике</small><input name="nick" maxlength="40" autocomplete="off"></label>
+<div><button class="btn">Подготовить сообщение</button></div>
+</form>
+<div class="msg" id="done" role="status" hidden><strong id="state"></strong><pre id="out"></pre><a class="btn" href="https://www.instagram.com/asn_developers/">Открыть Instagram</a></div>
+<noscript><p class="msg">Напишите идею нам в <a href="https://www.instagram.com/asn_developers/">Instagram</a>.</p></noscript>
+</div>
+</main>
+<footer><div class="wrap"><span>A/S/N Developers, Таджикистан</span><a href="https://www.instagram.com/asn_developers/">Instagram</a><a href="https://www.tiktok.com/@asn_developers">TikTok</a><a href="https://www.youtube.com/@ASN-developers">YouTube</a><a href="privacy/index.html">Политика конфиденциальности</a></div></footer>
+<script src="js/ideas.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A/S/N Developers: игры, приложения и сайты из Таджикистана</title>
+<meta name="description" content="Команда разработчиков из Таджикистана. Делаем игры, приложения, сайты и программы. Предложите свою идею.">
+<meta name="theme-color" content="#0b1022">
+<meta property="og:title" content="A/S/N Developers: игры, приложения и сайты из Таджикистана">
+<meta property="og:description" content="Команда разработчиков из Таджикистана. Делаем игры, приложения, сайты и программы. Предложите свою идею.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://forest2211.github.io/asn-developers/img/og.jpg">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top wrap">
+<a href="index.html"><img src="img/mark.svg" width="990" height="416" alt="A/S/N Developers, на главную"></a>
+<nav aria-label="Основное меню"><a href="index.html#projects">Проекты</a><a href="ideas.html">Идеи</a><a href="index.html#order">Заказать</a></nav>
+</header>
+<main id="main">
+<div class="game"><canvas id="game" role="img" aria-label="Мини-игра: разработчик бежит и перепрыгивает через баги"></canvas><button class="btn start" id="start" type="button">НАЖМИТЕ СТАРТ</button></div>
+<div class="wrap">
+<p class="hint">Прыжок: касание, клик или пробел. Перепрыгивайте баги.</p>
+<div class="intro">
+<h1><span>Делаем игры,</span> <span>приложения</span> <span>и сайты</span></h1>
+<div><p>A/S/N Developers, команда разработчиков из Таджикистана. Показываем, как рождаются наши проекты, и берём идеи у подписчиков.</p>
+<div class="acts"><a class="btn" href="ideas.html">Предложить идею</a><a class="btn alt" href="#order">Заказать проект</a></div></div>
+</div>
+</div>
+<section id="what" style="padding-top:0"><div class="wrap">
+<h2>Что мы делаем</h2>
+<ul class="worlds">
+<li class="rise" style="--k:var(--cyan)"><canvas data-scene="games" aria-hidden="true"></canvas><div><h3>Игры</h3><p>Придумываем миры, в которые хочется вернуться.</p></div></li>
+<li class="rise" style="--k:#4ade80"><canvas data-scene="apps" aria-hidden="true"></canvas><div><h3>Приложения для Android</h3><p>От идеи до страницы в Google Play.</p></div></li>
+<li class="rise" style="--k:var(--yellow)"><canvas data-scene="sites" aria-hidden="true"></canvas><div><h3>Сайты</h3><p>Для магазина, кафе, учебного центра или вашего проекта.</p></div></li>
+<li class="rise" style="--k:var(--red)"><canvas data-scene="programs" aria-hidden="true"></canvas><div><h3>Программы для Windows</h3><p>Берут на себя учёт, таблицы и другую рутину.</p></div></li>
+</ul></div></section>
+<section id="projects" style="padding-top:0"><div class="wrap">
+<h2>Уже вышло</h2>
+<article class="app rise"><div>
+<h3>Finance Utility</h3>
+<p>Приложение для учёта личных денег. Показывает, куда уходит зарплата, и помнит, кто вам должен.</p>
+<ul><li>Кошельки в сомони и других валютах</li><li>Бюджет, долги, цели и отчёты</li><li>Без рекламы и регистрации, записи хранятся на телефоне</li><li>Русский, таджикский, английский</li></ul>
+<div class="acts"><a class="btn" href="https://play.google.com/store/apps/details?id=com.financeutility.app">Открыть в Google Play</a><a class="btn alt" href="privacy/finance-utility.html">Политика</a></div>
+</div><div class="bars" aria-hidden="true"><i style="--h:38%;--c:#ffc53d"></i><i style="--h:62%;--c:#ff4a35"></i><i style="--h:46%;--c:#edf1ff"></i><i style="--h:88%;--c:#ffc53d"></i><i style="--h:70%;--c:#0b1022"></i></div></article>
+</div></section>
+<div class="melt" aria-hidden="true"></div>
+<section class="band" id="order"><div class="wrap">
+<h2>Следующий уровень: ваш проект</h2>
+<p>Напишите в Instagram, что нужно сделать, для кого и к какому сроку. Ответим и скажем, возьмёмся ли.</p>
+<div class="acts"><a class="btn" href="https://www.instagram.com/asn_developers/">Написать в Instagram</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>A/S/N Developers, Таджикистан</span><a href="https://www.instagram.com/asn_developers/">Instagram</a><a href="https://www.tiktok.com/@asn_developers">TikTok</a><a href="https://www.youtube.com/@ASN-developers">YouTube</a><a href="privacy/index.html">Политика конфиденциальности</a></div></footer>
+<script>
+// Мини-игра на главной. До старта герой бежит сам (демо), после старта управляете вы.
+(() => {
+const cv = document.getElementById('game'), g = cv.getContext('2d'), btn = document.getElementById('start');
+const H = 150, GY = 126, HX = 46;
+let W = 300, state = 'idle', t = 0, last = 0, y = 0, vy = 0, xp = 0, best = 0, bugs = [], chips = [], next = .6, off = 0, raf = 0, dust = [], shake = 0;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+try { best = +localStorage.getItem('asn-best') || 0; } catch {}
+const R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+
+function size() { W = Math.max(150, Math.round(H * cv.clientWidth / cv.clientHeight)); cv.width = W; cv.height = H; draw(); }
+function mount(o, base, amp, c) {
+  for (let x = 0; x < W; x++) {
+    const p = (x + o) / 46, i = Math.floor(p), f = p - i, pk = i % 2 ? 1 - f : f;
+    const h = base + amp * (pk * (.6 + .4 * rnd((i % 2 ? i : i + 1) + 7)) + .05 * rnd(Math.floor((x + o) / 3)));
+    R(x, GY - h, 1, h, c);
+  }
+}
+function hero(x, y) {
+  const r = (a, b, w, h, c) => R(x + a - 8, y + b - 23, w, h, c), run = state !== 'over' && (state === 'run' || !calm), air = y < GY - 1, f = run ? Math.floor(t * 10) % 4 : 1, b = run && !air && f % 2 ? -1 : 0;
+  if (air) { r(4, 16, 3, 4, '#3a4f8c'); r(3, 19, 4, 2, '#fff'); r(9, 16, 4, 3, '#2c3c6e'); r(12, 17, 2, 4, '#fff'); }
+  else { const q = [[4, 9], [6, 8], [9, 4], [7, 6]][f]; r(q[0], 17, 3, 4, '#3a4f8c'); r(q[0], 21, 4, 2, '#fff'); r(q[1], 17, 3, 4, '#2c3c6e'); r(q[1], 21, 4, 2, '#fff'); }
+  r(1, 9 + b, 4, 7, '#ffc53d'); r(4, 9 + b, 9, 9, '#1aa7c9'); r(8, 10 + b, 2, 5, '#7ff0ff'); r(7, 11 + b, 3, 4, '#148cab'); r(8, 15 + b, 2, 2, '#f2b48a');
+  r(4, 1 + b, 9, 8, '#f2b48a'); r(3, -1 + b, 10, 3, '#2b1a16'); r(3, 1 + b, 3, 5, '#2b1a16'); r(10, 4 + b, 1, 2, '#141414'); r(12, 4 + b, 1, 2, '#141414'); r(5, 3 + b, 3, 4, '#ff4a35'); r(6, -2 + b, 2, 5, '#ff4a35');
+}
+function bug(x) {
+  const q = Math.floor(t * 6) % 2;
+  R(x - 7, GY - 9, 14, 8, '#a78bfa'); R(x - 5, GY - 11, 10, 3, '#a78bfa'); R(x - 4, GY - 8, 3, 3, '#fff'); R(x + 1, GY - 8, 3, 3, '#fff'); R(x - 4, GY - 7, 1, 2, '#111'); R(x + 1, GY - 7, 1, 2, '#111');
+  R(x - 6 + q, GY - 1, 3, 1, '#a78bfa'); R(x + 3 - q, GY - 1, 3, 1, '#a78bfa');
+}
+function puff(x, y, n, colors) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 20 + Math.random() * 70; dust.push({ x, y, a: Math.cos(a) * v, b: Math.sin(a) * v - 30, l: .5 + Math.random() * .4, c: colors[i % colors.length] }); } }
+function draw() {
+  g.setTransform(1, 0, 0, 1, shake > 0 ? Math.round((Math.random() - .5) * 6) : 0, shake > 0 ? Math.round((Math.random() - .5) * 4) : 0);
+  const n = 12; for (let i = 0; i < n; i++) { const f = i / (n - 1); R(0, i * GY / n, W, GY / n + 1, `rgb(${18 + 60 * f | 0},${22 + 22 * f | 0},${64 + 62 * f | 0})`); }
+  for (let i = 0; i < W / 9; i++) R(rnd(i) * W, rnd(i + 99) * 70, 1, 1, i % 6 ? '#b7c5f2' : '#22d3ee');
+  mount(off * .12, 12, 62, '#33246e'); mount(off * .3 + 80, 4, 34, '#221a52');
+  R(0, GY, W, H - GY, '#1a1440'); R(0, GY, W, 3, '#22d3ee'); for (let x = -(off % 14); x < W; x += 14) R(x, GY + 3, 7, 2, '#22d3ee');
+  for (const c of chips) if (!c.got) { R(c.x - 4, c.y - 5, 8, 10, '#22d3ee'); R(c.x + 1, c.y - 3, 2, 2, '#fff'); R(c.x - 1, c.y - 1, 2, 2, '#fff'); R(c.x - 3, c.y + 1, 2, 2, '#fff'); }
+  for (const b of bugs) bug(b.x);
+  hero(HX, GY - y);
+  for (const p of dust) R(p.x, p.y, 2, 2, p.c);
+  if (state !== 'idle') { g.font = '8px Press'; g.textBaseline = 'top'; g.textAlign = 'right'; g.fillStyle = '#ffc53d'; g.fillText('XP ' + xp, W - 8, 8); if (best) { g.fillStyle = '#b7c5f2'; g.fillText('РЕКОРД ' + best, W - 8, 20); } }
+  if (state === 'over') { g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText('БАГ ПОБЕДИЛ', W / 2, 28); }
+}
+function loop(now) {
+  const dt = Math.min(.04, Math.max(0, (now - last) / 1000) || 0); last = now; t += dt; shake -= dt;
+  for (const p of dust) { p.x += p.a * dt; p.y += p.b * dt; p.b += 220 * dt; p.l -= dt; } dust = dust.filter((p) => p.l > 0);
+  if (state === 'over') { draw(); if (dust.length || shake > 0) raf = requestAnimationFrame(loop); return; }
+  const v = state === 'idle' ? 80 : 92 + Math.min(80, t * 2.2); off += v * dt;
+  vy -= 620 * dt; y = Math.max(0, y + vy * dt); if (!y) vy = 0;
+  if (state === 'idle' && !y && bugs.some((b) => b.x - HX > 0 && b.x - HX < 27)) vy = 238;
+  if ((next -= dt) < 0) { bugs.push({ x: W + 12 }); if (Math.random() < .75) chips.push({ x: W + 12, y: GY - 42 }); next = .95 + Math.random() * .95; }
+  for (const o of [...bugs, ...chips]) o.x -= v * dt;
+  bugs = bugs.filter((b) => b.x > -12); chips = chips.filter((c) => c.x > -12);
+  for (const c of chips) if (!c.got && Math.abs(c.x - HX) < 10 && Math.abs(GY - y - 12 - c.y) < 17) { c.got = 1; if (state === 'run') xp += 100; puff(c.x, c.y, 10, ['#22d3ee', '#fff', '#ffc53d']); }
+  if (state === 'run' && bugs.some((b) => Math.abs(b.x - HX) < 10 && y < 8)) {
+    state = 'over'; shake = .3; puff(HX, GY - 12, 26, ['#ff4a35', '#ffc53d', '#a78bfa', '#fff']); if (xp > best) { best = xp; try { localStorage.setItem('asn-best', best); } catch {} }
+    btn.textContent = 'ЕЩЁ РАЗ'; btn.hidden = false;
+  }
+  draw(); raf = requestAnimationFrame(loop);
+}
+function start() { cancelAnimationFrame(raf); state = 'run'; t = y = vy = xp = 0; bugs = []; chips = []; next = 1.2; btn.hidden = true; dust = []; shake = 0; last = performance.now(); raf = requestAnimationFrame(loop); }
+const jump = () => { if (state === 'run' && y < 2) { vy = 238; puff(HX, GY, 5, ['#b7c5f2']); } };
+btn.addEventListener('click', start);
+cv.addEventListener('pointerdown', () => (state === 'idle' ? start() : jump()));
+addEventListener('keydown', (e) => { if ((e.code === 'Space' || e.code === 'ArrowUp') && state === 'run') { e.preventDefault(); if (!e.repeat) jump(); } });
+document.addEventListener('visibilitychange', () => { last = performance.now(); });
+addEventListener('resize', size);
+document.fonts?.ready.then(size); size();
+if (!calm) raf = requestAnimationFrame(loop);
+})();
+</script>
+<script src="js/scenes.js" defer></script>
+</body>
+</html>
